@@ -59,11 +59,11 @@ export function checkAvailability(
     detail:
       duration <= 120
         ? `Duration is ${duration} min.`
-        : `Duration is ${duration} min, which exceeds the 120-minute limit.`,
+        : `Duration is ${duration} minutes; the maximum is 120 minutes (2 hours). Shorten the duration to 120 minutes or less.`,
   });
   if (validRange && !withinDuration) {
     reasons.push(
-      `Booking length is ${duration} minutes — the maximum allowed is 120 minutes.`
+      `Requested duration is ${duration} minutes. The maximum is 120 minutes (2 hours). Choose an earlier end time or shorten the duration to 120 minutes or less.`
     );
   }
 
