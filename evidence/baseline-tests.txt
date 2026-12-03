@@ -1,0 +1,18 @@
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v2.1.9 /Users/bekshh/Desktop/референс/practice6/project
+
+ ✓ src/lib/availability.test.ts (21 tests) 5ms
+ ✓ src/lib/practice12.test.ts (10 tests) 3ms
+ ✓ src/lib/explain-scenarios.test.ts (29 tests) 1443ms
+ ✓ src/lib/explain.test.ts (34 tests) 2167ms
+   ✓ explainAvailability — normal mode > never exceeds two sentences 727ms
+
+ Test Files  4 passed (4)
+      Tests  94 passed (94)
+   Start at  16:18:49
+   Duration  2.57s (transform 134ms, setup 0ms, collect 218ms, tests 3.62s, environment 0ms, prepare 555ms)
+
