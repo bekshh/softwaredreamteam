@@ -1,0 +1,3 @@
+03e95d2 chore: remove redundant Vitest reference to restore lint gate
+9859ef8 fix: clarify duration feedback and protect 121-minute case (refs #1, #2)
+e8af813 chore: establish reproducible Smart Campus baseline

@@ -1,0 +1,6 @@
+.env
+.env.production
+node_modules/example
+dist/index.html
+coverage/example
+private.key

@@ -1,0 +1,59 @@
+diff --git a/src/lib/availability.ts b/src/lib/availability.ts
+index 12aeb5a..aced8d0 100644
+--- a/src/lib/availability.ts
++++ b/src/lib/availability.ts
+@@ -59,11 +59,11 @@ export function checkAvailability(
+     detail:
+       duration <= 120
+         ? `Duration is ${duration} min.`
+-        : `Duration is ${duration} min, which exceeds the 120-minute limit.`,
++        : `Duration is ${duration} minutes; the maximum is 120 minutes (2 hours). Shorten the duration to 120 minutes or less.`,
+   });
+   if (validRange && !withinDuration) {
+     reasons.push(
+-      `Booking length is ${duration} minutes — the maximum allowed is 120 minutes.`
++      `Requested duration is ${duration} minutes. The maximum is 120 minutes (2 hours). Choose an earlier end time or shorten the duration to 120 minutes or less.`
+     );
+   }
+ 
+diff --git a/src/lib/duration-feedback.test.ts b/src/lib/duration-feedback.test.ts
+new file mode 100644
+index 0000000..a3a87de
+--- /dev/null
++++ b/src/lib/duration-feedback.test.ts
+@@ -0,0 +1,26 @@
++import { describe, expect, it } from 'vitest';
++import { checkAvailability } from './availability';
++import type { Room } from '@/types';
++
++describe('Practice 13 duration feedback regression (planned #2)', () => {
++  it('rejects 121 minutes with actionable feedback and preserves booking data', () => {
++    const room: Room = {
++      id: 'fictional', name: 'Test Room', building: 'Test Building',
++      capacity: 10, blocked: false,
++      bookings: [{ start: 600, end: 660, title: 'Fictional class', owner: 'Test' }],
++    };
++    const before = structuredClone(room);
++    const booking = room.bookings[0];
++    const result = checkAvailability(room, 840, 961, 480);
++    expect(result.available).toBe(false);
++    expect(result.reasons).toEqual([
++      'Requested duration is 121 minutes. The maximum is 120 minutes (2 hours). Choose an earlier end time or shorten the duration to 120 minutes or less.',
++    ]);
++    expect(result.checks.find(c => c.label === 'Duration ≤ 120 minutes')).toEqual({
++      label: 'Duration ≤ 120 minutes', passed: false,
++      detail: 'Duration is 121 minutes; the maximum is 120 minutes (2 hours). Shorten the duration to 120 minutes or less.',
++    });
++    expect(room).toEqual(before);
++    expect(room.bookings[0]).toBe(booking);
++  });
++});
+diff --git a/vite.config.ts b/vite.config.ts
+index 72e9233..8026326 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -1,4 +1,3 @@
+-/// <reference types="vitest/config" />
+ import { defineConfig } from 'vitest/config';
+ import react from '@vitejs/plugin-react';
+ import { fileURLToPath, URL } from 'node:url';

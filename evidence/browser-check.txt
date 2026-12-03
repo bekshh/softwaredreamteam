@@ -1,0 +1,7 @@
+2026-12-03. Local Vite started on http://127.0.0.1:5173 after permission for localhost binding.
+Headless installed Google Chrome via Playwright, viewport 1280x1100.
+Room A-101; current time 08:00; start 14:00; duration 121; click Check Availability.
+Before: Unavailable; Booking length is 121 minutes — the maximum allowed is 120 minutes.
+After: Unavailable; Requested duration is 121 minutes. The maximum is 120 minutes (2 hours). Choose an earlier end time or shorten the duration to 120 minutes or less.
+Full-page before/after screenshots saved. After image visually inspected; text fits and fictional bookings are visible.
+Initial bundled Chromium path was missing; installed Chrome was used instead. Initial sandbox dev bind failed EPERM; approved local server run succeeded.

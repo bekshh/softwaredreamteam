@@ -1,0 +1,39 @@
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run src/lib/duration-feedback.test.ts
+
+
+ RUN  v2.1.9 /Users/bekshh/Desktop/референс/practice6/project
+
+ ❯ src/lib/duration-feedback.test.ts (1 test | 1 failed) 6ms
+   × Practice 13 duration feedback regression (planned #2) > rejects 121 minutes with actionable feedback and preserves booking data 5ms
+     → expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/lib/duration-feedback.test.ts > Practice 13 duration feedback regression (planned #2) > rejects 121 minutes with actionable feedback and preserves booking data
+AssertionError: expected [ Array(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  Array [
+-   "Requested duration is 121 minutes. The maximum is 120 minutes (2 hours). Choose an earlier end time or shorten the duration to 120 minutes or less.",
++   "Booking length is 121 minutes — the maximum allowed is 120 minutes.",
+  ]
+
+ ❯ src/lib/duration-feedback.test.ts:16:28
+     14|     const result = checkAvailability(room, 840, 961, 480);
+     15|     expect(result.available).toBe(false);
+     16|     expect(result.reasons).toEqual([
+       |                            ^
+     17|       'Requested duration is 121 minutes. The maximum is 120 minutes (…
+     18|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  16:20:02
+   Duration  340ms (transform 33ms, setup 0ms, collect 29ms, tests 6ms, environment 0ms, prepare 119ms)
+
